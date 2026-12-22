@@ -37,7 +37,8 @@
       "description": "Maximum number of normalized food safety alerts to emit (1-500).",
       "minimum": 1,
       "maximum": 500,
-      "default": 60
+      "default": 60,
+      "editor": "number"
     }
   }
 }
