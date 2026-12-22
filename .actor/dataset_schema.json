@@ -1,0 +1,175 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "additionalProperties": true,
+    "required": [
+      "recordId",
+      "notation",
+      "source",
+      "alertType",
+      "title",
+      "alertUrl",
+      "scrapedAt"
+    ],
+    "properties": {
+      "recordId": {
+        "type": "string",
+        "description": "Deterministic unique record identifier"
+      },
+      "notation": {
+        "type": "string",
+        "description": "Official UK FSA alert notation (e.g. FSA-AA-01-2026, FSA-PRIN-12-2026)"
+      },
+      "source": {
+        "type": "string",
+        "description": "Source registry identifier"
+      },
+      "alertType": {
+        "type": "string",
+        "description": "Normalized FSA alert category code (AA, PRIN, FAFA, or ALERT)"
+      },
+      "status": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Alert publication status"
+      },
+      "title": {
+        "type": "string",
+        "description": "Official alert headline"
+      },
+      "shortTitle": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Short summary title"
+      },
+      "reportingBusiness": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Retailer, manufacturer, or brand issuing the recall"
+      },
+      "countryCodes": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "UK nations affected if listed"
+      },
+      "allergens": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "List of undeclared or implicated allergens"
+      },
+      "riskStatement": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "FSA hazard and health risk statement"
+      },
+      "productNames": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Affected product names"
+      },
+      "productCount": {
+        "type": "integer",
+        "description": "Number of distinct recalled products listed"
+      },
+      "createdDate": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Alert creation date in ISO-8601 format"
+      },
+      "modifiedDate": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Last modified timestamp in ISO-8601 format"
+      },
+      "alertUrl": {
+        "type": "string",
+        "description": "Official UK FSA web page URL for the alert"
+      },
+      "apiUrl": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Official UK FSA JSON API URI for this alert"
+      },
+      "scrapedAt": {
+        "type": "string",
+        "description": "UTC timestamp when the record was collected"
+      }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "UK Food Alerts Overview",
+      "transformation": {
+        "fields": [
+          "notation",
+          "alertType",
+          "createdDate",
+          "reportingBusiness",
+          "title",
+          "allergens",
+          "productCount",
+          "alertUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "notation": {
+            "label": "Notation",
+            "format": "text"
+          },
+          "alertType": {
+            "label": "Type",
+            "format": "text"
+          },
+          "createdDate": {
+            "label": "Created",
+            "format": "date"
+          },
+          "reportingBusiness": {
+            "label": "Business",
+            "format": "text"
+          },
+          "title": {
+            "label": "Title",
+            "format": "text"
+          },
+          "allergens": {
+            "label": "Allergens",
+            "format": "array"
+          },
+          "productCount": {
+            "label": "Products",
+            "format": "number"
+          },
+          "alertUrl": {
+            "label": "Alert URL",
+            "format": "link"
+          }
+        }
+      }
+    }
+  }
+}

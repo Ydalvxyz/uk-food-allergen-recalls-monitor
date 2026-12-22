@@ -1,0 +1,19 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "UK FSA Food Alerts & Allergen Recalls Monitor Output",
+  "description": "Normalized UK Food Standards Agency recall and allergen alert notices plus run summary.",
+  "properties": {
+    "dataset": {
+      "type": "string",
+      "title": "UK Food Alerts Dataset",
+      "description": "Dataset containing normalized UK FSA allergy alerts and product recall notices.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "runSummary": {
+      "type": "string",
+      "title": "Run Summary",
+      "description": "JSON summary of fetched alerts, alert type breakdown, and applied filters.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/RUN_SUMMARY"
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "title": "UK FSA Food Alerts & Allergen Recalls Monitor Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "alertTypes": {
+      "title": "Alert Types",
+      "type": "array",
+      "description": "Optional filter by UK FSA alert type code. Valid values: 'AA' (Allergy Alert), 'PRIN' (Product Recall Information Notice), 'FAFA' (Food Alert for Action). Leave empty for all alert types.",
+      "editor": "stringList",
+      "default": []
+    },
+    "allergens": {
+      "title": "Allergens",
+      "type": "array",
+      "description": "Optional case-insensitive allergen keywords (e.g. 'milk', 'peanut', 'gluten', 'soya', 'sesame', 'egg', 'mustard', 'sulphites'). Leave empty to include all alerts.",
+      "editor": "stringList",
+      "default": []
+    },
+    "keywords": {
+      "title": "Keywords",
+      "type": "array",
+      "description": "Optional case-insensitive keywords matched against alert title, reporting business, product names, and risk statement.",
+      "editor": "stringList",
+      "default": []
+    },
+    "sinceDate": {
+      "title": "Alerts Since Date (YYYY-MM-DD)",
+      "type": "string",
+      "description": "ISO date lower bound (inclusive) for alert creation/modification date. Defaults to '2026-01-01'.",
+      "editor": "textfield",
+      "default": "2026-01-01"
+    },
+    "maxItems": {
+      "title": "Maximum Total Alerts",
+      "type": "integer",
+      "description": "Maximum number of normalized food safety alerts to emit (1-500).",
+      "minimum": 1,
+      "maximum": 500,
+      "default": 60
+    }
+  }
+}

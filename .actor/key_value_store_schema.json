@@ -1,0 +1,15 @@
+{
+  "actorKeyValueStoreSchemaVersion": 1,
+  "title": "UK FSA Food Alerts Monitor Key-Value Store",
+  "description": "Key-value store containing the structured RUN_SUMMARY JSON report.",
+  "collections": {
+    "runSummary": {
+      "title": "Run Summary",
+      "description": "Summary statistics for the latest UK FSA food alerts monitor run.",
+      "key": "RUN_SUMMARY",
+      "contentTypes": [
+        "application/json"
+      ]
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "actorSpecification": 1,
+  "name": "uk-food-allergen-recalls-monitor",
+  "title": "UK FSA Food Alerts & Allergen Recalls Monitor",
+  "description": "Automated B2B compliance and supply-chain safety feed for official UK Food Standards Agency (FSA) Allergy Alerts (AA), Product Recall Information Notices (PRIN), and Food Alerts for Action (FAFA).",
+  "version": "0.1",
+  "meta": {
+    "templateId": "ts-start",
+    "generatedBy": "OrbitGuard Labs"
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json",
+    "keyValueStore": "./key_value_store_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}
